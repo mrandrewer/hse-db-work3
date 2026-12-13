@@ -1,0 +1,37 @@
+<mxfile host="Electron" compressed="false">
+  <diagram id="comics-status-star" name="Аналитическая схема">
+    <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" arrows="1" connect="1" fold="0" page="1" pageScale="1" pageWidth="1120" pageHeight="850" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="dim_date" parent="1" vertex="1" value="&lt;b&gt;dim_date&lt;/b&gt;&lt;br&gt;Дата события&lt;hr&gt;&lt;b&gt;PK&lt;/b&gt; event_date&lt;br&gt;month_start&lt;br&gt;calendar_year" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;fillColor=#eef4fa;strokeColor=#40596b;fontColor=#172c3a;fontSize=14;">
+          <mxGeometry x="410" y="70" width="300" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="dim_edition" parent="1" vertex="1" value="&lt;b&gt;dim_edition&lt;/b&gt;&lt;br&gt;Издание&lt;hr&gt;&lt;b&gt;PK&lt;/b&gt; edition_id&lt;br&gt;edition_title&lt;br&gt;edition_version&lt;br&gt;volume_label&lt;br&gt;publication_year&lt;br&gt;type_name&lt;br&gt;publisher_name" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;fillColor=#eef4fa;strokeColor=#40596b;fontColor=#172c3a;fontSize=14;">
+          <mxGeometry x="70" y="300" width="240" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="fact_copy_status_event" parent="1" vertex="1" value="&lt;b&gt;fact_copy_status_event&lt;/b&gt;&lt;br&gt;Событие статуса экземпляра&lt;hr&gt;&lt;b&gt;PK, FK&lt;/b&gt; copy_id&lt;br&gt;&lt;b&gt;PK&lt;/b&gt; effective_from&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; event_date&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; edition_id&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; status&lt;br&gt;event_count" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;fillColor=#d9e8f4;strokeColor=#294b67;strokeWidth=2;fontColor=#172c3a;fontSize=14;">
+          <mxGeometry x="410" y="300" width="300" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="dim_status" parent="1" vertex="1" value="&lt;b&gt;dim_status&lt;/b&gt;&lt;br&gt;Статус&lt;hr&gt;&lt;b&gt;PK&lt;/b&gt; status&lt;br&gt;status_name" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;fillColor=#eef4fa;strokeColor=#40596b;fontColor=#172c3a;fontSize=14;">
+          <mxGeometry x="810" y="340" width="240" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="dim_copy" parent="1" vertex="1" value="&lt;b&gt;dim_copy&lt;/b&gt;&lt;br&gt;Экземпляр&lt;hr&gt;&lt;b&gt;PK&lt;/b&gt; copy_id&lt;br&gt;inventory_number" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;fillColor=#eef4fa;strokeColor=#40596b;fontColor=#172c3a;fontSize=14;">
+          <mxGeometry x="410" y="610" width="300" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="date_fact" parent="1" edge="1" source="dim_date" target="fact_copy_status_event" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;startSize=14;endSize=14;strokeColor=#40596b;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edition_fact" parent="1" edge="1" source="dim_edition" target="fact_copy_status_event" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;startSize=14;endSize=14;strokeColor=#40596b;strokeWidth=1.5;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="status_fact" parent="1" edge="1" source="dim_status" target="fact_copy_status_event" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;startSize=14;endSize=14;strokeColor=#40596b;strokeWidth=1.5;exitX=0;exitY=0.5;entryX=1;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="copy_fact" parent="1" edge="1" source="dim_copy" target="fact_copy_status_event" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;startSize=14;endSize=14;strokeColor=#40596b;strokeWidth=1.5;exitX=0.5;exitY=0;entryX=0.5;entryY=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
